@@ -1,2182 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christopher Noce Portfolio - Chemical Engineering Student</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <meta name="google-site-verification" content="Lak0KcZ96A-r1U0BJvlENp1vs_SJF1IzILY_EeKMqQ4" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Light mode colors */
-            --bg-primary: #fafafa;
-            --bg-secondary: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-tertiary: #6a6a6a;
-            --text-meta: #8a8a8a;
-            --accent-primary: #0066cc;
-            --accent-secondary: #0052a3;
-            --accent-gradient: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
-            --accent-shadow: rgba(0, 102, 204, 0.25);
-            --nav-bg: rgba(255, 255, 255, 0.95);
-            --card-shadow: rgba(0, 0, 0, 0.06);
-            --card-hover-shadow: rgba(0, 102, 204, 0.15);
-            --border-color: #e5e5e5;
-            --tag-bg: #f0f7ff;
-            --tag-text: #0066cc;
-            --skeleton-bg: #f0f0f0;
-            --skeleton-highlight: #f8f8f8;
-        }
-
-        [data-theme="dark"] {
-            /* Dark mode colors */
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --text-primary: #f0f0f0;
-            --text-secondary: #c9d1d9;
-            --text-tertiary: #8b949e;
-            --text-meta: #6e7681;
-            --accent-primary: #58a6ff;
-            --accent-secondary: #79c0ff;
-            --accent-gradient: linear-gradient(135deg, #58a6ff 0%, #79c0ff 100%);
-            --accent-shadow: rgba(88, 166, 255, 0.35);
-            --nav-bg: rgba(22, 27, 34, 0.95);
-            --card-shadow: rgba(0, 0, 0, 0.4);
-            --card-hover-shadow: rgba(88, 166, 255, 0.25);
-            --border-color: #30363d;
-            --tag-bg: #1c2128;
-            --tag-text: #58a6ff;
-            --skeleton-bg: #21262d;
-            --skeleton-highlight: #30363d;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--bg-primary);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background: var(--accent-primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Mobile menu toggle */
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 0.5rem;
-        }
-
-        /* Theme toggle */
-        .theme-toggle {
-            background: var(--bg-secondary);
-            border: 2px solid var(--accent-primary);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px var(--card-shadow);
-        }
-
-        .theme-toggle:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px var(--accent-shadow);
-        }
-
-        .theme-toggle .icon {
-            font-size: 1.2rem;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .theme-toggle .sun {
-            position: absolute;
-            opacity: 1;
-        }
-
-        .theme-toggle .moon {
-            position: absolute;
-            opacity: 0;
-        }
-
-        [data-theme="dark"] .theme-toggle .sun {
-            opacity: 0;
-        }
-
-        [data-theme="dark"] .theme-toggle .moon {
-            opacity: 1;
-        }
-
-        /* Sections */
-        .section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            min-height: calc(100vh - 200px);
-        }
-
-        .section:target {
-            scroll-margin-top: 80px;
-        }
-
-        /* Hero Section */
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 4rem;
-            align-items: center;
-            padding: 2rem 0;
-        }
-
-        .hero-content {
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-        }
-
-        .hero .student-title {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            font-weight: 400;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .cta-container {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .cta-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.875rem 1.75rem;
-            background: var(--accent-gradient);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px var(--accent-shadow);
-        }
-
-        .cta-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px var(--accent-shadow);
-        }
-
-        .cta-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.875rem 1.75rem;
-            background: transparent;
-            color: var(--accent-primary);
-            text-decoration: none;
-            border-radius: 8px;
-            border: 2px solid var(--accent-primary);
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .cta-secondary:hover {
-            background: var(--accent-primary);
-            color: white;
-        }
-
-        /* Social Icons */
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .social-icons a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-            border-radius: 8px;
-        }
-
-        .social-icons a:hover {
-            color: var(--accent-primary);
-            transform: translateY(-3px);
-        }
-
-        .social-icons svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        /* Hero Image */
-        .hero-image {
-            position: relative;
-            animation: fadeIn 1s ease-out 0.3s backwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1;
-            object-fit: cover;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px var(--card-shadow);
-            transition: transform 0.3s ease;
-        }
-
-        .hero-image img:hover {
-            transform: scale(1.02);
-        }
-
-        /* Section Headings */
-        h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            color: var(--text-primary);
-            position: relative;
-            display: inline-block;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: var(--accent-gradient);
-            border-radius: 2px;
-        }
-
-        /* Skills Carousel Section */
-        .skills-carousel-wrapper {
-            position: relative;
-            overflow: hidden;
-            padding: 2rem 0;
-        }
-
-        .skills-carousel {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent-primary) var(--bg-primary);
-            padding: 1rem 0;
-        }
-
-        .skills-carousel::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .skills-carousel::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-            border-radius: 4px;
-        }
-
-        .skills-carousel::-webkit-scrollbar-thumb {
-            background: var(--accent-primary);
-            border-radius: 4px;
-        }
-
-        .skill-card {
-            flex: 0 0 250px;
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px var(--card-shadow);
-            transition: all 0.4s ease;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px var(--card-hover-shadow);
-        }
-
-        .skill-logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-primary);
-            border-radius: 12px;
-            padding: 1rem;
-        }
-
-        .skill-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .skill-name {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-subtitle {
-            font-size: 0.9rem;
-            color: var(--text-tertiary);
-            font-family: 'Space Mono', monospace;
-        }
-
-        /* Carousel Navigation Buttons */
-        .carousel-nav {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .carousel-btn {
-            background: var(--accent-primary);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px var(--accent-shadow);
-        }
-
-        .carousel-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px var(--accent-shadow);
-        }
-
-        .carousel-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        /* Skills Modal */
-        .skills-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .skills-modal-overlay.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-        }
-
-        .skills-modal-content {
-            background: var(--bg-secondary);
-            border-radius: 20px;
-            max-width: 1000px;
-            max-height: 90vh;
-            width: 90%;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            transform: scale(0.9) translateY(20px);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-
-        .skills-modal-overlay.active .skills-modal-content {
-            transform: scale(1) translateY(0);
-        }
-
-        .skills-modal-header {
-            position: sticky;
-            top: 0;
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-            backdrop-filter: blur(10px);
-        }
-
-        .skills-modal-close {
-            background: var(--bg-primary);
-            border: 2px solid var(--border-color);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-        }
-
-        .skills-modal-close:hover {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: white;
-            transform: rotate(90deg);
-        }
-
-        .skills-modal-body {
-            padding: 2rem;
-        }
-
-        .skills-modal-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .skills-modal-title-logo {
-            width: 50px;
-            height: 50px;
-        }
-
-        .skills-modal-title-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .skills-description {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-        }
-
-        .skills-collage {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .collage-item {
-            background: var(--bg-primary);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 12px var(--card-shadow);
-            transition: all 0.3s ease;
-        }
-
-        .collage-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 24px var(--card-hover-shadow);
-        }
-
-        .collage-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .collage-caption {
-            padding: 1rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        /* Projects Section */
-        .projects-container {
-            display: grid;
-            gap: 3rem;
-        }
-
-        .project-card {
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px var(--card-shadow);
-            transition: all 0.4s ease;
-            cursor: pointer;
-            opacity: 0;
-            transform: translateY(40px);
-        }
-
-        .project-card.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px var(--card-hover-shadow);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-image.loading {
-            background: var(--skeleton-bg);
-            animation: skeleton-loading 1.5s ease-in-out infinite;
-        }
-
-        @keyframes skeleton-loading {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 0.4s ease;
-        }
-
-        .project-card:hover .project-image img {
-            transform: scale(1.05);
-        }
-
-        .project-image-placeholder {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 600;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .project-info {
-            padding: 2rem;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-info h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            line-height: 1.3;
-        }
-
-        .project-date {
-            color: var(--text-meta);
-            font-size: 0.9rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            padding: 0.25rem 0.75rem;
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .project-summary {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-results {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .result-metric {
-            flex: 1;
-            min-width: 150px;
-        }
-
-        .result-value {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            font-family: 'Space Mono', monospace;
-        }
-
-        .result-label {
-            font-size: 0.9rem;
-            color: var(--text-tertiary);
-            margin-top: 0.25rem;
-        }
-
-        /* Experience Section */
-        .experience-list {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .experience-item {
-            background: var(--bg-secondary);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px var(--card-shadow);
-            border-left: 4px solid var(--accent-primary);
-            transition: all 0.3s ease;
-        }
-
-        .experience-item:hover {
-            transform: translateX(8px);
-            box-shadow: 0 4px 20px var(--card-hover-shadow);
-        }
-
-        .experience-item h3 {
-            color: var(--text-primary);
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-item .company {
-            color: var(--accent-primary);
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .experience-item .meta {
-            color: var(--text-meta);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .experience-item p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        /* Education Section */
-        .education-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .education-card {
-            background: var(--bg-secondary);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px var(--card-shadow);
-            transition: all 0.3s ease;
-        }
-
-        .education-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 24px var(--card-hover-shadow);
-        }
-
-        .education-card h3 {
-            color: var(--text-primary);
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-card .meta {
-            color: var(--text-meta);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .education-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-
-        .education-card ul {
-            list-style: none;
-            margin-left: 0;
-        }
-
-        .education-card li {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            padding-left: 1.5rem;
-            position: relative;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-card li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-primary);
-            font-weight: 700;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
-            padding: 3rem 2rem;
-            margin-top: 4rem;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-social a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-            border-radius: 50%;
-            background: var(--bg-primary);
-        }
-
-        .footer-social a:hover {
-            color: var(--accent-primary);
-            background: var(--tag-bg);
-            transform: translateY(-3px);
-        }
-
-        .footer-social svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        .footer-text {
-            color: var(--text-tertiary);
-            font-size: 0.9rem;
-        }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 968px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .hero-content {
-                order: 2;
-            }
-
-            .hero-image {
-                order: 1;
-                max-width: 250px;
-                margin: 0 auto;
-            }
-
-            .hero h1 {
-                font-size: 2.25rem;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            .section {
-                padding: 3rem 1.5rem;
-            }
-
-            .skills-carousel {
-                padding-left: 1rem;
-            }
-
-            .skill-card {
-                flex: 0 0 200px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-wrap: wrap;
-            }
-
-            .mobile-menu-toggle {
-                display: block;
-                order: 3;
-            }
-
-            .nav-links {
-                display: none;
-                width: 100%;
-                order: 4;
-                flex-direction: column;
-                gap: 0;
-                margin-top: 1rem;
-                padding-top: 1rem;
-                border-top: 1px solid var(--border-color);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links li {
-                width: 100%;
-                text-align: center;
-                padding: 0.75rem 0;
-            }
-
-            .theme-toggle {
-                order: 2;
-            }
-
-            .cta-container {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .cta-primary,
-            .cta-secondary {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .project-results {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .result-metric {
-                min-width: auto;
-            }
-
-            .skills-modal-content {
-                width: 95%;
-                max-height: 90vh;
-                border-radius: 16px;
-            }
-
-            .skills-modal-header {
-                padding: 1rem 1.5rem;
-            }
-
-            .skills-modal-body {
-                padding: 1.5rem;
-            }
-
-            .skills-modal-title {
-                font-size: 1.5rem;
-            }
-
-            .skills-collage {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Project Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: var(--bg-secondary);
-            border-radius: 20px;
-            max-width: 900px;
-            max-height: 85vh;
-            width: 90%;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            transform: scale(0.9) translateY(20px);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
-
-        .modal-header {
-            position: sticky;
-            top: 0;
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-            backdrop-filter: blur(10px);
-        }
-
-        .modal-close {
-            background: var(--bg-primary);
-            border: 2px solid var(--border-color);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-        }
-
-        .modal-close:hover {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: white;
-            transform: rotate(90deg);
-        }
-
-        .modal-body {
-            padding: 2rem;
-        }
-
-        .modal-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 0;
-            line-height: 1.3;
-        }
-
-        .modal-meta {
-            color: var(--text-meta);
-            font-size: 0.95rem;
-            margin-top: 0.5rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .modal-image {
-            width: 100%;
-            height: 350px;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-        }
-
-        .modal-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .modal-section {
-            margin-bottom: 2.5rem;
-        }
-
-        .modal-section h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--accent-primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .modal-section h3::before {
-            content: '';
-            width: 4px;
-            height: 1.5rem;
-            background: var(--accent-gradient);
-            border-radius: 2px;
-        }
-
-        .modal-section p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-        }
-
-        .modal-section ul {
-            list-style: none;
-            margin-left: 0;
-            color: var(--text-secondary);
-        }
-
-        .modal-section li {
-            padding-left: 1.5rem;
-            position: relative;
-            margin-bottom: 0.75rem;
-            line-height: 1.7;
-        }
-
-        .modal-section li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--accent-primary);
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        /* Scrollbar styling for modal */
-        .modal-content::-webkit-scrollbar,
-        .skills-modal-content::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .modal-content::-webkit-scrollbar-track,
-        .skills-modal-content::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-
-        .modal-content::-webkit-scrollbar-thumb,
-        .skills-modal-content::-webkit-scrollbar-thumb {
-            background: var(--accent-primary);
-            border-radius: 4px;
-        }
-
-        .modal-content::-webkit-scrollbar-thumb:hover,
-        .skills-modal-content::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-secondary);
-        }
-
-        /* Print styles */
-        @media print {
-            nav,
-            .theme-toggle,
-            footer,
-            .modal-overlay,
-            .skills-modal-overlay {
-                display: none;
-            }
-
-            .section {
-                min-height: auto;
-                page-break-inside: avoid;
-            }
-
-            .project-card,
-            .experience-item,
-            .education-card {
-                page-break-inside: avoid;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .modal-content {
-                width: 95%;
-                max-height: 90vh;
-                border-radius: 16px;
-            }
-
-            .modal-header {
-                padding: 1rem 1.5rem;
-            }
-
-            .modal-body {
-                padding: 1.5rem;
-            }
-
-            .modal-title {
-                font-size: 1.5rem;
-            }
-
-            .modal-image {
-                height: 250px;
-            }
-
-            .modal-section h3 {
-                font-size: 1.25rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Noce | Process and quality engineering</title>
+<meta name="description" content="Chemical engineering student at Waterloo. Case studies in thermal process optimization, root cause analysis and shop floor automation.">
+<meta name="google-site-verification" content="Lak0KcZ96A-r1U0BJvlENp1vs_SJF1IzILY_EeKMqQ4">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f1;--ink:#14212b;--soft:#4c5b66;--line:#b9c2c8;--hot:#c2410c;--cold:#1d5fa8;--ok:#18794e;--oven:#14212b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f161c;--ink:#e9eef1;--soft:#a5b3bd;--line:#2f3d47;--hot:#ff8a4c;--cold:#74b3f5;--ok:#5fd39a;--oven:#070b0e}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.02rem/1.65 Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 1.25rem}
+a{color:inherit;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;padding:1.25rem 0}
+nav strong{margin-right:auto}
+h1,h2,h3{font-stretch:122%;line-height:1.08}
+h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;max-width:15ch;margin:3rem 0 1.25rem}
+h2{font-size:clamp(1.8rem,4vw,2.75rem);margin-bottom:2rem}
+h3{font-size:1.5rem;margin-bottom:.4rem}
+h4{margin-bottom:.25rem}
+.lead{max-width:58ch;color:var(--soft);font-size:1.15rem}
+section{padding:5rem 0 0}
+.oven{background:var(--oven);color:#e9eef1;border-radius:4px 4px 48px 4px;padding:1.5rem;margin-top:3rem}
+.oven svg{width:100%;height:auto;margin:1rem 0}
+.oven input{width:100%;accent-color:#ff8a4c}
+.oven button{font:inherit;background:none;color:inherit;border:1px solid #6d7f8c;padding:.4rem .9rem;margin:.75rem .5rem 0 0;cursor:pointer}
+.oven button[aria-pressed=true]{background:#e9eef1;color:#14212b}
+.parts{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:1rem}
+.note{font-size:.85rem;opacity:.75;margin-top:.75rem}
+.case{border-top:3px solid var(--ink);padding:1.5rem 0 3.5rem}
+.stat{font-size:clamp(1.6rem,4vw,2.6rem);font-stretch:75%;font-weight:800;color:var(--hot);margin:.5rem 0 1.5rem}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem}
+figure img{display:block;width:100%;max-height:380px;object-fit:contain;background:#fff;margin-top:1.5rem}
+figcaption{font-size:.9rem;color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.5rem 0 0}
+.flow li{border:1px solid var(--line);padding:.35rem .8rem}
+.flow li.bad{text-decoration:line-through;color:var(--soft)}
+.job{display:grid;grid-template-columns:170px 1fr;gap:1.5rem;border-top:1px solid var(--line);padding:1.25rem 0}
+.job span,.soft{color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+footer{padding:5rem 0 3rem;font-size:1.2rem}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.panel{background:#0b131a;color:#e9eef1;padding:1.5rem;margin-bottom:2rem;border-radius:4px}
+.panel canvas{display:block;width:100%;height:auto;margin:1rem 0}
+.panel label{display:block}.panel input{width:100%;accent-color:#ff8a4c}
+.btn{font:inherit;color:inherit;background:none;border:2px solid #6d7f8c;padding:.6rem 1rem;margin-top:.75rem;cursor:pointer}
+#plant{height:min(70vh,520px);touch-action:pan-y;cursor:grab}
+#stops{display:flex;flex-wrap:wrap;gap:.4rem}
+#stops .btn{margin:0;padding:.35rem .7rem}
+#stops [aria-pressed=true]{background:#e9eef1;color:#0b131a}
+#five p{margin:.5rem 0 0}
+#five .btn{border-color:#f2c14e}
+#card{min-height:7rem;margin-top:1rem}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-            </ul>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-                <span class="icon sun">☀️</span>
-                <span class="icon moon">🌙</span>
-            </button>
-        </div>
-    </nav>
+<div class="wrap">
+<nav><strong>Christopher Noce</strong><a href="#work">Case studies</a><a href="#path">Experience</a><a href="#floor3d">Factory</a><a href="#tools">Toolkit</a><a href="images/Christopher_Noce_Resume.pdf">Resume</a></nav>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section">
-        <div class="hero">
-            <div class="hero-content">
-                <h1>Hi, I'm Christopher</h1>
-                <p class="student-title">Chemical Engineering Student at the University of Waterloo</p>
-                <div class="hero-description">
-                    <p>
-                        I'm a Chemical Engineering student with hands-on experience in quality engineering, 
-                        process optimization, and data-driven problem solving. I'm working at Tesla as a Logistics Industrial Engineering Intern.
-                    </p>
-                </div>
-                <div class="cta-container">
-                    <a href="#projects" class="cta-primary">
-                        View My Work
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 1L8 15M8 15L15 8M8 15L1 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                    <a href="https://linkedin.com/in/christophernoce" target="_blank" class="cta-secondary">
-                        Let's Connect
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M14 2L7 9M14 2L10 14L7 9M14 2L2 6L7 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
-                <div class="social-icons">
-                    <a href="https://linkedin.com/in/christophernoce" target="_blank" title="LinkedIn" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/ChristopherNoce" target="_blank" title="GitHub" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="images/Christopher_Noce_Resume.pdf" target="_blank" title="Resume" aria-label="Resume">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="images/headshot.jpg" alt="Christopher Noce" loading="lazy">
-            </div>
-        </div>
-    </section>
+<header>
+<h1>I find out why a process misbehaves, then fix it.</h1>
+<p class="lead">I study chemical engineering at Waterloo and I'm currently a Logistics Industrial Engineering Intern at Tesla.</p>
+</header>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section">
-        <h2>Featured Projects</h2>
-        <div class="projects-container">
 
-            <!-- Project 1 -->
-            <article class="project-card" data-project="1">
-                <div class="project-image loading">
-                    <img src="images/Cure Profiles Initial vs Optimized.png" alt="Paint Line Thermal Process Optimization" loading="lazy" onload="this.parentElement.classList.remove('loading')">
-                </div>
-                <div class="project-info">
-                    <div class="project-header">
-                        <div>
-                            <h3>Paint Line Thermal Process Optimization</h3>
-                            <p class="project-date">Sep 2025 – Dec 2025</p>
-                        </div>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">Process Engineering</span>
-                        <span class="tag">Data Analysis</span>
-                        <span class="tag">Manufacturing</span>
-                    </div>
-                    <p class="project-summary">
-                        Redesigned powder coat cure process for large chassis assemblies through thermal profiling 
-                        and component classification, transforming an inconsistent process into a data-driven, 
-                        repeatable system.
-                    </p>
-                    <div class="project-results">
-                        <div class="result-metric">
-                            <div class="result-value">0% → 80%</div>
-                            <div class="result-label">Cure Compliance</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">21 min</div>
-                            <div class="result-label">Cycle Time Reduction</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">20+</div>
-                            <div class="result-label">Validation Trials</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+<section id="floor3d">
+<h2>My 5S factory floor</h2>
+<p class="lead">A U-shaped cell with one machine per experience. Take the tour, or reset the floor and apply 5S yourself.</p>
+<div class="panel">
+<canvas id="plant" aria-label="3D factory with one machine per experience"></canvas>
+<div id="stops"></div>
+<div id="card" aria-live="polite"></div>
+</div>
+</section>
 
-            <!-- Project 2 -->
-            <article class="project-card" data-project="2">
-                <div class="project-image loading">
-                    <img src="images/Argo Logo.jpg" alt="Vehicle Assembly Standardization" loading="lazy" onload="this.parentElement.classList.remove('loading')">
-                </div>
-                <div class="project-info">
-                    <div class="project-header">
-                        <div>
-                            <h3>Vehicle Assembly Standardization & Quality Documentation</h3>
-                            <p class="project-date">Sep 2025 – Dec 2025</p>
-                        </div>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">Process Documentation</span>
-                        <span class="tag">Quality Systems</span>
-                        <span class="tag">Manufacturing</span>
-                    </div>
-                    <p class="project-summary">
-                        Transformed low-volume vehicle assembly from tribal knowledge-dependent to a standardized, 
-                        documented process with formal work instructions and quality test procedures.
-                    </p>
-                    <div class="project-results">
-                        <div class="result-metric">
-                            <div class="result-value">100%</div>
-                            <div class="result-label">Process Documentation</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">Reduced</div>
-                            <div class="result-label">Tribal Knowledge Risk</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+<section id="work">
+<h2>Case studies</h2>
 
-            <!-- Project 3 -->
-            <article class="project-card" data-project="3">
-                <div class="project-image loading">
-                    <img src="images/SJ3220Defect.jpg" alt="Manufacturing Defect Investigation" loading="lazy" onload="this.parentElement.classList.remove('loading')">
-                </div>
-                <div class="project-info">
-                    <div class="project-header">
-                        <div>
-                            <h3>Manufacturing Defect Root Cause Investigation</h3>
-                            <p class="project-date">Apr 2025</p>
-                        </div>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">Root Cause Analysis</span>
-                        <span class="tag">Quality Control</span>
-                        <span class="tag">Problem Solving</span>
-                    </div>
-                    <p class="project-summary">
-                        Led cross-functional investigation to identify and eliminate recurring weld defects through 
-                        systematic data analysis and on-floor root cause investigation.
-                    </p>
-                    <div class="project-results">
-                        <div class="result-metric">
-                            <div class="result-value">100%</div>
-                            <div class="result-label">Defect Elimination</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">Multi-shift</div>
-                            <div class="result-label">Analysis Scope</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+<article class="case">
+<h3>Paint line thermal process optimization</h3>
+<p class="soft">Ontario Drive &amp; Gear, Sep to Dec 2025</p>
+<p class="stat">Cure compliance from 0% to over 80%</p>
+<div class="story">
+<div><h4>The problem</h4><p>Large chassis assemblies heated unevenly. Parts repeatedly missed cure spec, oven throughput was constrained, and there was no data to predict outcomes.</p></div>
+<div><h4>What I did</h4><p>I instrumented representative components with multi-point dataloggers, ran 20+ trials, grouped parts into thermal families by measured heat-up behaviour, and redesigned oven loads to match.</p></div>
+<div><h4>What changed</h4><p>Under validated test conditions, compliance passed 80% and cure time fell by about 21 minutes per vehicle. The method can be reused to validate future changes.</p></div>
+</div>
+<figure><img src="images/Cure Profiles Initial vs Optimized.png" alt="Cure profiles before and after"><figcaption>Initial and optimized cure profiles</figcaption></figure>
+</article>
 
-            <!-- Project 4 -->
-            <article class="project-card" data-project="4">
-                <div class="project-image loading">
-                    <img src="images/Linamar-Logo-Socials.png" alt="Automated Defect Tracking System" loading="lazy" onload="this.parentElement.classList.remove('loading')">
-                </div>
-                <div class="project-info">
-                    <div class="project-header">
-                        <div>
-                            <h3>Automated Defect Tracking System (VBA)</h3>
-                            <p class="project-date">Apr 2025 – May 2025</p>
-                        </div>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">Automation</span>
-                        <span class="tag">VBA</span>
-                        <span class="tag">Data Systems</span>
-                    </div>
-                    <p class="project-summary">
-                        Developed Excel VBA-based defect tracking system with custom UserForm interface, eliminating 
-                        paper-based workflow and enabling real-time quality visibility.
-                    </p>
-                    <div class="project-results">
-                        <div class="result-metric">
-                            <div class="result-value">50%</div>
-                            <div class="result-label">Time Reduction</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">Real-time</div>
-                            <div class="result-label">Data Visibility</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">Zero</div>
-                            <div class="result-label">Transcription Errors</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+<article class="case">
+<h3>Chasing down a weld defect</h3>
+<p class="soft">Linamar, Apr 2025</p>
+<p class="stat">Recurring defect eliminated</p>
+<div class="story">
+<div><h4>The problem</h4><p>Weld defects rose suddenly, with no obvious cause and pressure to restore normal production.</p></div>
+<div><h4>What I did</h4><p>I looked for timing patterns in the quality data, isolated the affected parts and conditions, then worked the floor with production across shifts to find contributing factors.</p></div>
+<div><h4>What changed</h4><p>Targeted corrective actions eliminated the recurring defect, sustained over multiple production days.</p></div>
+</div>
+<figure><img src="images/SJ3220Defect.jpg" alt="Weld defect"><figcaption>The defect under investigation</figcaption></figure>
+</article>
 
-            <!-- Project 5 -->
-            <article class="project-card" data-project="5">
-                <div class="project-image loading">
-                    <img src="images/Soap Symposium.jpg" alt="Chemical Product Design" loading="lazy" onload="this.parentElement.classList.remove('loading')">
-                </div>
-                <div class="project-info">
-                    <div class="project-header">
-                        <div>
-                            <h3>Chemical Product Design & Process Development</h3>
-                            <p class="project-date">Oct 2024 – Dec 2024</p>
-                        </div>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">Product Design</span>
-                        <span class="tag">Chemical Engineering</span>
-                        <span class="tag">Team Project</span>
-                    </div>
-                    <p class="project-summary">
-                        Designed and produced consumer chemical product (soap) through iterative formulation 
-                        testing, demonstrating end-to-end product development from concept to controlled production.
-                    </p>
-                    <div class="project-results">
-                        <div class="result-metric">
-                            <div class="result-value">Complete</div>
-                            <div class="result-label">Product Lifecycle</div>
-                        </div>
-                        <div class="result-metric">
-                            <div class="result-value">Team-based</div>
-                            <div class="result-label">Collaboration</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+<article class="case">
+<h3>Taking paper out of defect tracking</h3>
+<p class="soft">Linamar, Apr to May 2025</p>
+<p class="stat">About 50% less tracking time</p>
+<div class="story">
+<div><h4>The problem</h4><p>Welders wrote defects on paper and someone else typed them into Excel later. Data arrived late and picked up transcription errors.</p></div>
+<div><h4>What I did</h4><p>I built a VBA UserForm with a picture of each scissor level, so welders pick the part visually. It validates entries and writes straight to the database.</p></div>
+<div><h4>What changed</h4><p>Data became visible in real time, and staff time moved from typing to analyzing defect patterns.</p></div>
+</div>
+<ul class="flow"><li>Welder</li><li class="bad">Paper form</li><li class="bad">Hand-off</li><li class="bad">Retyping</li><li>Live database</li></ul>
+</article>
 
-        </div>
-    </section>
+<article class="case">
+<h3>Getting a vehicle build out of people's heads</h3>
+<p class="soft">Ontario Drive &amp; Gear, Argo, Sep to Dec 2025</p>
+<div class="story">
+<div><h4>The problem</h4><p>Low-volume assembly depended on tribal knowledge, so builds varied between operators and engineering changes were hard to introduce.</p></div>
+<div><h4>What I did</h4><p>I wrote work instructions, functional and leak test procedures, inspection criteria and a change control process, refining them with production feedback.</p></div>
+<div><h4>What changed</h4><p>The build became repeatable, easier to train on and easier to revise.</p></div>
+</div>
+</article>
 
-    <!-- TECHNICAL SKILLS SECTION -->
-    <section id="skills" class="section">
-        <h2>Technical Skills</h2>
-        <div class="skills-carousel-wrapper">
-            <div class="skills-carousel" id="skillsCarousel">
-                
-                <!-- SolidWorks Card -->
-                <div class="skill-card" onclick="openSkillsModal('solidworks')">
-                    <div class="skill-logo">
-                        <img src="images/SolidWorks Logo.png" alt="SolidWorks">
-                    </div>
-                    <div class="skill-name">SolidWorks</div>
-                    <div class="skill-subtitle">CAD Design</div>
-                </div>
+<article class="case">
+<h3>Designing a soap, start to finish</h3>
+<p class="soft">University of Waterloo, Oct to Dec 2024</p>
+<p>With a team, I iterated on a formulation, set production parameters and delivered a product that met every project requirement.</p>
+<figure><img src="images/Soap Symposium.jpg" alt="Soap Symposium"></figure>
+</article>
+</section>
 
-                <!-- Python Card -->
-                <div class="skill-card" onclick="openSkillsModal('python')">
-                    <div class="skill-logo">
-                        <img src="images/Python Logo.png" alt="Python">
-                    </div>
-                    <div class="skill-name">Python</div>
-                    <div class="skill-subtitle">Programming & Analysis</div>
-                </div>
 
-                <!-- AutoCAD Card -->
-                <div class="skill-card" onclick="openSkillsModal('autocad')">
-                    <div class="skill-logo">
-                        <img src="images/AutoCAD Logo.png" alt="AutoCAD">
-                    </div>
-                    <div class="skill-name">AutoCAD</div>
-                    <div class="skill-subtitle">Technical Drafting</div>
-                </div>
 
-                <!-- Aspen Card -->
-                <div class="skill-card" onclick="openSkillsModal('aspen')">
-                    <div class="skill-logo">
-                        <img src="images/Aspen Logo.jpg" alt="Aspen">
-                    </div>
-                    <div class="skill-name">Aspen</div>
-                    <div class="skill-subtitle">Process Simulation</div>
-                </div>
+<section id="path">
+<h2>Experience</h2>
+<div class="job"><span>Oct 2026 to now</span><div><h4>Logistics Industrial Engineering Intern, Tesla</h4><p>Cell Engineering, Fremont. Labour utilization tracker, plus a build tracker and KPI dashboard for a new line.</p></div></div>
+<div class="job"><span>May to Aug 2026</span><div><h4>Quality Engineer, NextStar Energy (LG Energy Solution)</h4><p>Layered process audits, defect and scrap analysis, and corrective actions under IATF 16949.</p></div></div>
+<div class="job"><span>Sep 2025 to Apr 2026</span><div><h4>Propulsion, Waterloo Rocketry</h4><p>Propulsion system testing and validation.</p></div></div>
+<div class="job"><span>Sep to Dec 2025</span><div><h4>Quality Engineer, Ontario Drive &amp; Gear</h4><p>Process optimization, assembly standards, PPAP/FA submissions and inspection specifications.</p></div></div>
+<div class="job"><span>Jan to May 2025</span><div><h4>Quality Engineer, Linamar</h4><p>Defect elimination, automation, inspection and Non-Conformance Reports.</p></div></div>
+<div class="job"><span>Aug 2024 to Apr 2025</span><div><h4>Mechanical team, Electrium Mobility</h4><p>E-scooter component design in SolidWorks.</p></div></div>
+</section>
 
-            </div>
-            <div class="carousel-nav">
-                <button class="carousel-btn" id="prevBtn" onclick="scrollCarousel(-1)" aria-label="Previous">‹</button>
-                <button class="carousel-btn" id="nextBtn" onclick="scrollCarousel(1)" aria-label="Next">›</button>
-            </div>
-        </div>
-    </section>
+<section id="tools">
+<h2>Toolkit and education</h2>
+<p><b>Quality:</b> root cause analysis, layered process audits, PPAP, IATF 16949, NCR management</p>
+<p><b>Software:</b> Excel VBA, Python (pandas, NumPy, Matplotlib, SciPy), SolidWorks, AutoCAD, Aspen Plus</p>
+<div class="shots">
+<figure><img src="images/solidworksproject1.png" alt="E-scooter parts"><figcaption>E-scooter components, SolidWorks</figcaption></figure>
+<figure><img src="images/autocadproject1.png" alt="P&amp;ID"><figcaption>Nitrogen tank P&amp;ID, AutoCAD</figcaption></figure>
+<figure><img src="images/aspenproject1.png" alt="Simulation"><figcaption>Carbon capture, Aspen Plus</figcaption></figure>
+</div>
+<h3 style="margin-top:2.5rem">BASc Chemical Engineering, University of Waterloo, expected 2029</h3>
+<p class="soft">Coursework includes Chemical Engineering Concepts, Design Studio, Equilibrium Stage Operations, Process Data Analysis and Physical Chemistry. Over 80% across all terms. President's Scholarship.</p>
+</section>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="section">
-        <h2>Experience</h2>
-         <div class="experience-list">
-            
-             <article class="experience-item">
-                <h3>Logistics Industrial Engineer</h3>
-                <p class="company">Tesla</p>
-                <p class="meta">Sep 2026 – Present</p>
-                <p>
-                    Working on the cell engineering team in Fremont, CA.
-                </p>
-            </article>
-            
-             <article class="experience-item">
-                <h3>Quality Engineer</h3>
-                <p class="company">NextStar Energy (LG Energy Solution)</p>
-                <p class="meta">May 2026 – Aug 2026</p>
-                <p>
-                    Quality engineering co-op at NextStar Energy (started as LG Energy Solution & Stellantis Joint Venture), supporting battery manufacturing operations 
-                    and quality systems for energy storage system production.
-                </p>
-            </article>
-            <article class="experience-item">
-                <h3>Quality Engineer</h3>
-                <p class="company">Ontario Drive & Gear Ltd. - Gear and Vehicle (Argo) Divisions</p>
-                <p class="meta">Sep 2025 – Dec 2025</p>
-                <p>
-                    Optimized paint line thermal processes and reduced defects through data-driven analysis. 
-                    Standardized assembly procedures for low-volume vehicle production and created comprehensive 
-                    PPAP/FA submissions and inspection specifications.
-                </p>
-            </article>
-            <article class="experience-item">
-                <h3>Propulsion Team Member</h3>
-                <p class="company">Waterloo Rocketry</p>
-                <p class="meta">Sep 2025 – Apr 2026</p>
-                <p>
-                    Contributing to propulsion system development through testing and validation activities. 
-                    Supporting the team in advancing rocket propulsion technology and system reliability.
-                </p>
-            </article>
-            <article class="experience-item">
-                <h3>Quality Engineer</h3>
-                <p class="company">Linamar Corporation</p>
-                <p class="meta">Jan 2025 – May 2025</p>
-                <p>
-                    Led quality initiatives including defect elimination, automated tracking system development, 
-                    parts inspection, and Non-Conformance Report management. Delivered measurable improvements 
-                    in production quality and data accuracy.
-                </p>
-            </article>
-            <article class="experience-item">
-                <h3>Mechanical Team Member</h3>
-                <p class="company">Electrium Mobility</p>
-                <p class="meta">Aug 2024 – Apr 2025</p>
-                <p>
-                    Designed e-scooter components using SolidWorks while referencing KiCAD schematics and 
-                    CAD files. Contributed to mechanical design integration and component optimization.
-                </p>
-            </article>
-        </div>
-    </section>
-
-    <!-- EDUCATION SECTION -->
-    <section id="education" class="section">
-        <h2>Education</h2>
-        <div class="education-grid">
-            <article class="education-card">
-                <h3>BASc, Chemical Engineering</h3>
-                <p class="company">University of Waterloo</p>
-                <p class="meta">Expected Graduation: 2029</p>
-                <p>
-                    Relevant coursework: Chemical Engineering Concepts I & II, Chemical Engineering Design Studio I & II, Equilibrium Stage Operations, Process Data Analysis, Phsyical Chemistry I
-                </p>
-            </article>
-            <article class="education-card">
-                <h3>Academic Achievements</h3>
-                <ul>
-                    <li>Excellent Academic Standing (&gt;80%) across all terms</li>
-                    <li>President's Scholarship - $2,000</li>
-                </ul>
-            </article>
-        </div>
-    </section>
-
-    <!-- SKILLS MODAL -->
-    <div class="skills-modal-overlay" id="skillsModal" onclick="closeSkillsModal(event)">
-        <div class="skills-modal-content" onclick="event.stopPropagation()">
-            <div class="skills-modal-header">
-                <h2 class="skills-modal-title" id="skillsModalTitle">
-                    <div class="skills-modal-title-logo" id="skillsModalLogo"></div>
-                    <span id="skillsModalTitleText"></span>
-                </h2>
-                <button class="skills-modal-close" onclick="closeSkillsModal()" aria-label="Close modal">×</button>
-            </div>
-            <div class="skills-modal-body">
-                <div class="skills-description" id="skillsDescription"></div>
-                <div class="skills-collage" id="skillsCollage"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PROJECT DETAIL MODAL -->
-    <div class="modal-overlay" id="projectModal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <div>
-                    <h2 class="modal-title" id="modalTitle"></h2>
-                    <p class="modal-meta" id="modalMeta"></p>
-                </div>
-                <button class="modal-close" onclick="closeModal()" aria-label="Close modal">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="modal-image" id="modalImageContainer">
-                    <img id="modalImage" src="" alt="" style="display: none;">
-                </div>
-                <div class="modal-section">
-                    <h3>Problem</h3>
-                    <div id="modalProblem"></div>
-                </div>
-                <div class="modal-section">
-                    <h3>Approach</h3>
-                    <div id="modalApproach"></div>
-                </div>
-                <div class="modal-section">
-                    <h3>Results</h3>
-                    <div id="modalResults"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-social">
-                <a href="https://linkedin.com/in/christophernoce" target="_blank" title="LinkedIn" aria-label="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/ChristopherNoce" target="_blank" title="GitHub" aria-label="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                </a>
-                <a href="images/Christopher_Noce_Resume.pdf" target="_blank" title="Resume" aria-label="Resume">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
-                    </svg>
-                </a>
-            </div>
-            <p class="footer-text">© 2026 Christopher Noce. Built with care.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Skills data for modals
-        const skillsData = {
-            solidworks: {
-                title: "SolidWorks",
-                logo: "images/SolidWorks Logo.png",
-                description: "Proficient in 3D CAD modeling and mechanical design using SolidWorks. Experience creating detailed part models, assemblies, and technical drawings for manufacturing applications.",
-                projects: [
-                    {
-                        image: "images/solidworksproject1.png",
-                        caption: "E-Scooter Components"
-                    },
-                    {
-                        image: "images/solidworksproject2.png",
-                        caption: "Under Construction"
-                    },
-                    {
-                        image: "images/solidworksproject3.png",
-                        caption: "Under Construction"
-                    }
-                ]
-            },
-            python: {
-                title: "Python",
-                logo: "images/Python Logo.png",
-                description: "Strong programming skills in Python for data analysis, automation, and engineering calculations. Experience with libraries including pandas, numpy, matplotlib, and scipy for process optimization and quality analysis.",
-                projects: [
-                    {
-                        image: "images/pythonproject1.png",
-                        caption: "Under Construction"
-                    },
-                    {
-                        image: "images/pythonproject2.png",
-                        caption: "Under Construction"
-                    },
-                    {
-                        image: "images/pythonproject3.png",
-                        caption: "Under Construction"
-                    }
-                ]
-            },
-            autocad: {
-                title: "AutoCAD",
-                logo: "images/AutoCAD Logo.png",
-                description: "Experienced in creating precise technical drawings and 2D layouts using AutoCAD. Applied for manufacturing documentation, facility layouts, and process flow diagrams.",
-                projects: [
-                    {
-                        image: "images/autocadproject1.png",
-                        caption: "Nitrogen Tank P&ID"
-                    },
-                    {
-                        image: "images/autocadproject2.png",
-                        caption: "Under Construction"
-                    },
-                    {
-                        image: "images/autocadproject3.png",
-                        caption: "Under Construction"
-                    }
-                ]
-            },
-            aspen: {
-                title: "Aspen Plus",
-                logo: "images/Aspen Logo.jpg",
-                description: "Skilled in chemical process simulation using Aspen Plus. Experience modeling unit operations, performing material and energy balances, and optimizing process conditions for chemical engineering applications.",
-                projects: [
-                    {
-                        image: "images/aspenproject1.png",
-                        caption: "Carbon Capture System Simulation"
-                    },
-                    {
-                        image: "images/aspenproject2.png",
-                        caption: "Under Construction"
-                    },
-                    {
-                        image: "images/aspenproject3.png",
-                        caption: "Under Construction"
-                    }
-                ]
-            }
-        };
-
-        // Project data for modals
-        const projectData = {
-            1: {
-                title: "Paint Line Thermal Process Optimization",
-                date: "Sep 2025 – Dec 2025",
-                company: "Ontario Drive & Gear",
-                image: "images/Cure Profiles Initial vs Optimized.png",
-                problem: `
-                    <p>Powder coat cure performance on large chassis assemblies was inconsistent due to non-uniform heating across parts with varying thermal mass. This resulted in:</p>
-                    <ul>
-                        <li>Repeated out-of-spec conditions that compromised product quality</li>
-                        <li>Constrained oven throughput limiting production capacity</li>
-                        <li>Lack of data-driven approach to understand thermal behavior</li>
-                        <li>Inability to predict and control cure outcomes reliably</li>
-                    </ul>
-                `,
-                approach: `
-                    <p>Developed and implemented a systematic thermal profiling methodology:</p>
-                    <ul>
-                        <li>Instrumented representative chassis components using multi-point dataloggers to capture temperature profiles throughout the cure cycle</li>
-                        <li>Conducted 20+ validation trials under various operating conditions to characterize thermal response patterns</li>
-                        <li>Classified components into thermal families based on empirically observed heat-up behavior and thermal mass characteristics</li>
-                        <li>Redesigned oven load configurations to align cure strategy with part thermal characteristics</li>
-                        <li>Established validation protocols to ensure consistent, repeatable performance</li>
-                    </ul>
-                `,
-                results: `
-                    <p>The data-driven optimization delivered significant performance improvements:</p>
-                    <ul>
-                        <li><strong>Improved cure compliance from 0% to >80%</strong> under validated test conditions</li>
-                        <li><strong>Demonstrated ~21-minute reduction</strong> in cure cycle time per vehicle through strategic part grouping</li>
-                        <li>Established a repeatable, data-driven thermal validation framework to support future process optimization</li>
-                        <li>Created foundation for continuous improvement in thermal processing operations</li>
-                        <li>Enabled predictable, consistent cure outcomes across production runs</li>
-                    </ul>
-                `
-            },
-            2: {
-                title: "Vehicle Assembly Standardization & Quality Documentation",
-                date: "Sep 2025 – Dec 2025",
-                company: "Ontario Drive & Gear",
-                image: "images/Argo Logo.jpg",
-                problem: `
-                    <p>Low-volume vehicle assembly faced significant operational challenges:</p>
-                    <ul>
-                        <li>Heavy reliance on tribal knowledge resulted in inconsistent build execution between operators</li>
-                        <li>Difficulty incorporating engineering changes due to lack of formal documentation</li>
-                        <li>Increased risk during knowledge transfer and personnel transitions</li>
-                        <li>No standardized quality validation checkpoints throughout assembly</li>
-                        <li>Challenges maintaining consistency across engineering, quality, and production teams</li>
-                    </ul>
-                `,
-                approach: `
-                    <p>Created comprehensive documentation system to standardize operations:</p>
-                    <ul>
-                        <li>Developed standardized assembly work instructions capturing intended build sequence and critical process steps</li>
-                        <li>Created quality test procedures to support functional validation and leak testing at key assembly stages</li>
-                        <li>Documented critical inspection points and acceptance criteria</li>
-                        <li>Refined documentation iteratively based on production feedback and evolving engineering requirements</li>
-                        <li>Established formal change control process for documentation updates</li>
-                    </ul>
-                `,
-                results: `
-                    <p>Transformation of assembly operations through standardization:</p>
-                    <ul>
-                        <li>Established standardized, repeatable assembly process suitable for low-volume vehicle production</li>
-                        <li><strong>Reduced reliance on tribal knowledge</strong> by capturing build intent, inspection points, and test requirements in formal documentation</li>
-                        <li>Improved cross-functional alignment between engineering, quality, and production for future builds and revisions</li>
-                        <li>Created foundation for faster onboarding and training of new personnel</li>
-                        <li>Enabled more efficient implementation of engineering changes</li>
-                    </ul>
-                `
-            },
-            3: {
-                title: "Manufacturing Defect Root Cause Investigation",
-                date: "Apr 2025",
-                company: "Linamar Corporation",
-                image: "images/SJ3220Defect.jpg",
-                problem: `
-                    <p>Production faced a critical quality challenge:</p>
-                    <ul>
-                        <li>Sudden increase in weld defects negatively impacted quality performance metrics</li>
-                        <li>Production stability compromised with unpredictable defect occurrence</li>
-                        <li>Root cause was not immediately apparent from initial observation</li>
-                        <li>Required structured investigation methodology across multiple production shifts</li>
-                        <li>Time pressure to resolve issue and restore normal production flow</li>
-                    </ul>
-                `,
-                approach: `
-                    <p>Implemented systematic root cause analysis methodology:</p>
-                    <ul>
-                        <li>Analyzed quality data trends to identify defect patterns and timing correlations</li>
-                        <li>Isolated affected components and production conditions</li>
-                        <li>Conducted on-floor root cause analysis working directly with production teams across multiple shifts</li>
-                        <li>Applied structured problem-solving techniques to identify contributing factors</li>
-                        <li>Implemented targeted corrective actions based on data-driven findings</li>
-                        <li>Established monitoring protocol to verify effectiveness of corrections</li>
-                    </ul>
-                `,
-                results: `
-                    <p>Systematic approach delivered sustained quality improvement:</p>
-                    <ul>
-                        <li><strong>Achieved sustained 100% elimination</strong> of the recurring weld defect over multiple production days</li>
-                        <li>Restored production stability and quality confidence</li>
-                        <li>Improved communication and alignment between quality and production teams during issue resolution</li>
-                        <li>Established replicable methodology for future defect investigations</li>
-                        <li>Demonstrated value of data-driven problem-solving in manufacturing environment</li>
-                    </ul>
-                `
-            },
-            4: {
-                title: "Automated Defect Tracking System (VBA)",
-                date: "Apr 2025 – May 2025",
-                company: "Linamar Corporation",
-                image: "images/Linamar-Logo-Socials.png",
-                problem: `
-                    <p>The weld cell production line for scissor levels in Skyjack machines lacked an efficient defect tracking system:</p>
-                    <ul>
-                        <li>Each scissor level variant had a unique part number, requiring detailed documentation of part numbers, defect types, and specifications</li>
-                        <li>Manual, paper-based workflow: welders documented defects on paper → forms handed off for data entry → data manually typed into Excel</li>
-                        <li>Two-step process created significant delays and increased risk of transcription errors</li>
-                        <li>Time-consuming workflow consumed valuable production time</li>
-                        <li>Difficult to quickly analyze defect trends or respond to quality issues</li>
-                        <li>Data only available after end-of-shift manual entry, limiting real-time visibility</li>
-                    </ul>
-                `,
-                approach: `
-                    <p>Developed comprehensive VBA-based automation solution:</p>
-                    <ul>
-                        <li>Created custom UserForm interface featuring visual images of all scissor level types for intuitive part selection</li>
-                        <li>Designed user-friendly form with dropdown menus and visual aids accessible to all skill levels</li>
-                        <li>Programmed automated macro to capture form data and populate Excel database without manual typing</li>
-                        <li>Enabled welders to input defect information directly at workstations, eliminating paper-based intermediate step</li>
-                        <li>Built-in validation to prevent common data entry errors (incorrect part numbers, missing required fields)</li>
-                        <li>Implemented real-time database updates for immediate data availability</li>
-                    </ul>
-                `,
-                results: `
-                    <p>Automation delivered substantial operational improvements:</p>
-                    <ul>
-                        <li><strong>Reduced total time for defect data tracking by approximately 50%</strong></li>
-                        <li>Eliminated paper handoff bottleneck between welders and data entry personnel</li>
-                        <li>Enabled real-time defect tracking capabilities for immediate visibility</li>
-                        <li>Visual part selection proved considerably faster than manual typing</li>
-                        <li>Dramatically improved data accuracy by removing transcription step where errors frequently occurred</li>
-                        <li>Freed substantial staff time for higher-value quality control activities (analyzing defect patterns, implementing corrective actions)</li>
-                        <li>Management gained instant access to current defect data rather than waiting for end-of-shift manual entry</li>
-                        <li>Enabled faster decision-making and more responsive quality management</li>
-                    </ul>
-                `
-            },
-            5: {
-                title: "Chemical Product Design & Process Development",
-                date: "Oct 2024 – Dec 2024",
-                company: "University of Waterloo",
-                image: "images/Soap Symposium.jpg",
-                problem: `
-                    <p>Academic project requiring complete product development cycle:</p>
-                    <ul>
-                        <li>Design and produce a consumer chemical product balancing formulation performance, process control, and quality constraints</li>
-                        <li>Navigate trade-offs between material properties, cost, and manufacturing feasibility</li>
-                        <li>Develop production process capable of consistent, repeatable results</li>
-                        <li>Work within team environment with shared decision-making and resource constraints</li>
-                    </ul>
-                `,
-                approach: `
-                    <p>Applied systematic product development methodology:</p>
-                    <ul>
-                        <li>Selected materials based on desired product properties and compatibility requirements</li>
-                        <li>Developed soap formulation through iterative testing and refinement cycles</li>
-                        <li>Established production parameters to ensure consistent quality and yield</li>
-                        <li>Collaborated in team-based environment managing tasks from concept through final production</li>
-                        <li>Applied chemical engineering principles to optimize formulation and process</li>
-                    </ul>
-                `,
-                results: `
-                    <p>Successfully completed end-to-end product development:</p>
-                    <ul>
-                        <li>Produced functional final product meeting all defined project requirements</li>
-                        <li>Demonstrated complete product development lifecycle from formulation design to controlled production</li>
-                        <li>Applied chemical engineering fundamentals in practical product development context</li>
-                        <li>Developed skills in iterative design, testing, and refinement</li>
-                        <li>Gained hands-on experience with process development and quality control</li>
-                    </ul>
-                `
-            }
-        };
-
-        // Theme management
-        function getTheme() {
-            return localStorage.getItem('theme') || 'light';
-        }
-
-        function setTheme(theme) {
-            localStorage.setItem('theme', theme);
-            document.documentElement.setAttribute('data-theme', theme);
-        }
-
-        function toggleTheme() {
-            const currentTheme = getTheme();
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            setTheme(newTheme);
-        }
-
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-
-        // Carousel functions
-        function scrollCarousel(direction) {
-            const carousel = document.getElementById('skillsCarousel');
-            const scrollAmount = 270; // Card width + gap
-            carousel.scrollBy({
-                left: direction * scrollAmount,
-                behavior: 'smooth'
-            });
-        }
-
-        // Skills modal functions
-        function openSkillsModal(skillId) {
-            const skill = skillsData[skillId];
-            if (!skill) return;
-
-            document.getElementById('skillsModalTitleText').textContent = skill.title;
-            
-            const logoContainer = document.getElementById('skillsModalLogo');
-            logoContainer.innerHTML = `<img src="${skill.logo}" alt="${skill.title}">`;
-            
-            document.getElementById('skillsDescription').textContent = skill.description;
-            
-            const collageContainer = document.getElementById('skillsCollage');
-            collageContainer.innerHTML = skill.projects.map(project => `
-                <div class="collage-item">
-                    <img src="${project.image}" alt="${project.caption}" class="collage-image">
-                    <div class="collage-caption">${project.caption}</div>
-                </div>
-            `).join('');
-
-            const modal = document.getElementById('skillsModal');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeSkillsModal(event) {
-            if (event && event.target.classList.contains('skills-modal-content')) {
-                return;
-            }
-            
-            const modal = document.getElementById('skillsModal');
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Project modal functions
-        function openModal(projectId) {
-            const project = projectData[projectId];
-            if (!project) return;
-
-            document.getElementById('modalTitle').textContent = project.title;
-            document.getElementById('modalMeta').textContent = `${project.company} • ${project.date}`;
-            
-            const modalImage = document.getElementById('modalImage');
-            const modalImageContainer = document.getElementById('modalImageContainer');
-            if (project.image) {
-                modalImage.src = project.image;
-                modalImage.alt = project.title;
-                modalImage.style.display = 'block';
-            } else {
-                modalImage.style.display = 'none';
-            }
-
-            document.getElementById('modalProblem').innerHTML = project.problem;
-            document.getElementById('modalApproach').innerHTML = project.approach;
-            document.getElementById('modalResults').innerHTML = project.results;
-
-            const modal = document.getElementById('projectModal');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(event) {
-            if (event && event.target.classList.contains('modal-content')) {
-                return;
-            }
-            
-            const modal = document.getElementById('projectModal');
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Close modals with ESC key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeSkillsModal();
-            }
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                const navLinks = document.getElementById('navLinks');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Initialize theme on page load
-        setTheme(getTheme());
-
-        // Scroll reveal for projects
-        function initScrollReveal() {
-            const projectCards = document.querySelectorAll('.project-card');
-            
-            const observerOptions = {
-                root: null,
-                rootMargin: '-50px 0px -100px 0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.classList.add('revealed');
-                        }, index * 100);
-                    }
-                });
-            }, observerOptions);
-
-            projectCards.forEach(card => {
-                observer.observe(card);
-            });
-        }
-
-        // Initialize scroll reveal and project click handlers when DOM is loaded
-        document.addEventListener('DOMContentLoaded', () => {
-            initScrollReveal();
-            
-            // Add click handlers to project cards
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const projectId = card.getAttribute('data-project');
-                    if (projectId) {
-                        openModal(parseInt(projectId));
-                    }
-                });
-            });
-        });
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+<footer>Have a process that won't behave? <a href="https://linkedin.com/in/christophernoce">Talk to me on LinkedIn</a> or see my <a href="https://github.com/ChristopherNoce">GitHub</a>.</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const el=document.getElementById('plant'),card=document.getElementById('card');
+let R;try{R=new THREE.WebGLRenderer({canvas:el,antialias:true})}catch(e){card.textContent='3D is unavailable here. See the experience list below.';return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,2,.1,200);
+scene.background=new THREE.Color('#0b131a');scene.fog=new THREE.Fog('#0b131a',45,130);
+scene.add(new THREE.HemisphereLight(0xdde8ff,0x202830,.9));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(5,10,7);scene.add(sun);
+scene.add(new THREE.GridHelper(80,80,0x2f3d47,0x1a252e));
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.3});
+const add=(g,geo,c,x,y,z)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);g.add(m);return m};
+const box=(g,w,h,d,c,x,y,z)=>add(g,new THREE.BoxGeometry(w,h,d),c,x,y,z);
+const cyl=(g,a,b,h,c,x,y,z)=>add(g,new THREE.CylinderGeometry(a,b,h,24),c,x,y,z);
+const moving=[],steel=0x8fa0ac,blue=0x3d8bd9,orange=0xff7a30,yellow=0xf2c14e;
+const builders=[
+g=>{cyl(g,.9,.9,2,steel,0,1.4,0);cyl(g,.2,.9,.5,steel,0,2.65,0);for(const x of[-.6,.6])box(g,.15,.8,.15,steel,x,.4,0);cyl(g,.12,.12,1.8,blue,1.2,.9,0)},
+g=>{box(g,2,.15,.5,blue,0,.55,0);for(const x of[-1,1])cyl(g,.35,.35,.2,0x333d45,x,.35,0).rotation.x=Math.PI/2;box(g,.12,1.8,.12,steel,.95,1.4,0);box(g,.12,.12,.8,orange,.95,2.3,0)},
+g=>{cyl(g,.6,.7,.4,yellow,0,.2,0);const a=new THREE.Group();a.position.y=.4;g.add(a);box(a,.3,1.6,.3,yellow,0,.8,0);const f=new THREE.Group();f.position.y=1.6;a.add(f);box(f,1.4,.25,.25,yellow,.6,0,0);const spark=add(f,new THREE.SphereGeometry(.14),0xffffff,1.35,-.15,0);spark.material.emissive.set(0x88ccff);box(g,1,.5,1,steel,1.4,.25,0);moving.push(t=>{a.rotation.z=-.15+.15*Math.sin(t*2);f.rotation.z=-.3+.2*Math.sin(t*3);spark.visible=Math.sin(t*40)>0})},
+g=>{for(const z of[-.8,.8])box(g,2.4,2,.2,steel,0,1,z);box(g,2.4,.2,1.8,orange,0,2.1,0);box(g,4.4,.15,.9,0x333d45,0,.4,0);const parts=[0,1,2].map(i=>box(g,.5,.5,.5,blue,0,.75,0));moving.push(t=>parts.forEach((m,i)=>{m.position.x=(t*.8+i*1.4)%4.2-2.1;m.material.color.set(m.position.x>0?orange:blue)}))},
+g=>{cyl(g,.4,.4,2.2,0xe9eef1,0,1.8,0);cyl(g,0,.4,.8,orange,0,3.3,0);for(let i=0;i<3;i++){const a=i*2.094,f=box(g,.5,.6,.06,orange,Math.cos(a)*.5,.9,-Math.sin(a)*.5);f.rotation.y=a}const fl=add(g,new THREE.ConeGeometry(.3,.8,16),yellow,0,.35,0);fl.rotation.x=Math.PI;fl.material.emissive.set(0xff5500);moving.push(t=>fl.scale.y=.8+.3*Math.sin(t*25))},
+g=>{const cells=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++)cells.push(cyl(g,.22,.22,1,0x5fd39a,i*.5-1,.8,j*.5-.5));box(g,2.8,.3,1.8,steel,0,.15,0);const scan=box(g,.08,.1,1.8,orange,0,1.5,0);moving.push(t=>scan.position.x=Math.sin(t)*1.2)},
+g=>{const cart=new THREE.Group();g.add(cart);box(cart,1.6,.4,1,0xd94141,0,.5,0);box(cart,1,.7,.8,0xc9a227,0,1.05,0);for(const x of[-.6,.6])for(const z of[-.5,.5])cyl(cart,.22,.22,.15,0x222a30,x,.22,z).rotation.x=Math.PI/2;moving.push(t=>cart.position.x=Math.sin(t*.7)*1.5)}];
+const info=[
+['Waterloo','The reactor: Chemical Engineering at the University of Waterloo, expected 2029.'],
+['Electrium','The scooter: SolidWorks component design, Aug 2024 to Apr 2025.'],
+['Linamar','The weld robot: eliminated a recurring weld defect and cut defect tracking time about 50%.'],
+['Ontario Drive & Gear','The cure oven: cure compliance from 0% to over 80% under validated conditions.'],
+['Rocketry','The rocket: propulsion testing and validation, Sep 2025 to Apr 2026.'],
+['NextStar','The cells: quality engineering in lithium-ion battery manufacturing, May to Aug 2026.'],
+['Tesla','The material cart: Logistics Industrial Engineering Intern, Oct 2026 to now.']];
+const pos=[[-10.5,-4],[-3.5,-4],[3.5,-4],[10.5,-4],[7,3.5],[0,3.5],[-7,3.5]].map(([x,z])=>new THREE.Vector3(x,0,z));
+const machines=builders.map((b,i)=>{const g=new THREE.Group();g.position.copy(pos[i]);b(g);g.userData.i=i;scene.add(g);return g});
+const look=new THREE.Vector3(),goal=new THREE.Vector3();let dist=30,wantDist=30,yaw=0,down=null,tour;
+const buttons=info.map(([n],i)=>{const b=document.createElement('button');b.className='btn';b.textContent=n;b.onclick=()=>{clearInterval(tour);go(i)};document.getElementById('stops').append(b);return b});
+let cur=0;
+function go(i){cur=i;goal.copy(pos[i]).setY(1.3);wantDist=8;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));card.innerHTML=`<h3>${info[i][0]}</h3><p>${info[i][1]}</p>`}
+const start=document.createElement('button');start.className='btn';start.textContent='▶ Take the tour';document.getElementById('stops').prepend(start);
+start.onclick=()=>{clearInterval(tour);go(0);tour=setInterval(()=>cur<6?go(cur+1):clearInterval(tour),3500)};
+el.onpointerdown=e=>{down={x:e.clientX,last:e.clientX};el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(down){yaw-=(e.clientX-down.last)*.006;down.last=e.clientX}};
+el.onpointercancel=()=>down=null;
+el.onpointerup=e=>{if(down&&Math.abs(e.clientX-down.x)<5){const r=el.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const hit=ray.intersectObjects(machines,true)[0];if(hit){let o=hit.object;while(o.userData.i===undefined)o=o.parent;clearInterval(tour);go(o.userData.i)}}down=null};
+// 5S floor: starts organized, can be reset and rebuilt one S at a time
+const flat=(w,d,c,x,z,y=.02)=>box(scene,w,.03,d,c,x,y,z);
+const ground=flat(34,17,0x3a4750,0,0,.005),tape=new THREE.Group();scene.add(tape);
+const line=(w,d,c,x,z)=>box(tape,w,.04,d,c,x,.05,z);
+const outline=(x,z,w,d,c)=>{line(w,.1,c,x,z-d/2);line(w,.1,c,x,z+d/2);line(.1,d,c,x-w/2,z);line(.1,d,c,x+w/2,z)};
+const lamps=[];
+pos.forEach((v,i)=>{
+ outline(v.x,v.z,5,3.6,0xf2c14e);
+ box(tape,.1,3,.1,steel,v.x+2.3,1.5,v.z-1.6);
+ const lamp=add(tape,new THREE.SphereGeometry(.2),0x333d45,v.x+2.3,3.15,v.z-1.6);lamps.push(lamp);
+ const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');
+ x.fillStyle='#f2c14e';x.fillRect(0,0,512,96);x.fillStyle='#0b131a';x.font='bold 40px sans-serif';x.textAlign='center';x.fillText((i+1)+'  '+info[i][0],256,62);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));
+ sign.rotation.x=-Math.PI/2;sign.position.set(v.x,.07,v.z+2.35);tape.add(sign);
+});
+for(const z of[-1,1])line(30,.14,0xf2c14e,0,z);
+const arrows=[0,1,2,3,4,5].map(i=>{const a=add(tape,new THREE.ConeGeometry(.35,.8,3),0xffffff,0,.1,0);a.scale.z=.15;return a});
+moving.push(t=>arrows.forEach((a,i)=>{const k=(t*2+i*8)%48,top=k<24;a.position.set(top?k-12:36-k,.1,top?-.45:.45);a.rotation.set(Math.PI/2,0,top?-Math.PI/2:Math.PI/2)}));
+// red tag area, kanban rack and shadow board
+flat(4,3,0xd94141,-14.5,5.8);
+for(const y of[.5,1.4,2.3])box(scene,3.4,.08,.9,steel,13.5,y,6.5);
+for(const x of[11.8,15.2])box(scene,.1,2.5,.9,steel,x,1.25,6.5);
+box(scene,4,2.2,.15,0xe9eef1,0,1.3,7.6);
+for(let i=0;i<5;i++){box(scene,.15,1.2,.05,0x333d45,i*.7-1.4,1.3,7.7);box(scene,.45,.25,.05,0x333d45,i*.7-1.4,1.9,7.7)}
+const junk=Array.from({length:36},(_,i)=>{
+ const waste=i%2===0,m=box(scene,.5,.4,.5,waste?0x8b5a3c:0x3d8bd9,0,.25,0);
+ m.userData={mess:new THREE.Vector3((Math.random()-.5)*30,.25,(Math.random()-.5)*13),waste,
+  home:new THREE.Vector3(12.2+(i>>1)%6*.52,.76+Math.floor((i>>1)/6)*.9,6.5),tag:new THREE.Vector3(-15.9+(i>>1)%6*.55,.25,5.2+Math.floor((i>>1)/6)*.6)};
+ return m});
+let stage=5;
+const steps=[['Before 5S','Clutter everywhere. Nobody can tell what belongs.'],['1. Sort','Unneeded items get red tagged and moved out.'],['2. Set in order','What stays gets a marked, labelled home.'],['3. Shine','Clean the floor so leaks and defects show.'],['4. Standardize','Floor tape, signs and boards make normal obvious.'],['5. Sustain','Andon lights turn green and audits keep it that way.']];
+const five=document.createElement('div');five.id='five';el.after(five);
+const next=document.createElement('button'),note=document.createElement('p');next.className='btn';five.append(next,note);
+function set(n){stage=n;tape.visible=n>=4;ground.material.color.set(n>=3?0x3a4750:0x4a3f33);lamps.forEach(l=>{l.material.emissive.set(n>=5?0x18a05a:0x000000)});
+ next.textContent=n===5?'Reset to before 5S':'Apply '+steps[n+1][0];note.textContent=steps[n][0]+': '+steps[n][1]}
+next.onclick=()=>{clearInterval(tour);go(cur);wantDist=30;goal.set(0,0,0);set((stage+1)%6)};
+moving.push(()=>junk.forEach(m=>{const u=m.userData;m.position.lerp(u.waste?(stage>=1?u.tag:u.mess):(stage>=2?u.home:u.mess),.06)}));
+junk.forEach(m=>m.position.copy(m.userData.waste?m.userData.tag:m.userData.home));set(5);
+(function frame(ms=0){
+ const w=el.clientWidth,h=el.clientHeight;if(el.width!==Math.floor(w*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ look.lerp(goal,.05);dist+=(wantDist-dist)*.05;const d=dist*Math.max(1,1.4/cam.aspect);
+ cam.position.set(look.x+Math.sin(yaw)*d,look.y+d*.45,look.z+Math.cos(yaw)*d);cam.lookAt(look);
+ moving.forEach(f=>f(ms/1000));R.render(scene,cam);requestAnimationFrame(frame)})();
+card.innerHTML='<p>Seven machines, seven chapters. Pick one.</p>';
+})();
+</script>
 </body>
 </html>
